@@ -95,6 +95,25 @@ test('homepage presents the released product portfolio', async () => {
   assert.deepEqual(externalLinks, []);
 });
 
+test('homepage stays under 128 KiB with the largest responsive artwork and all catalog icons', async () => {
+  const html = await readFile('index.html', 'utf8');
+  let bytes = Buffer.byteLength(html);
+  for (const [tag] of html.matchAll(/<(?:img|script|source|link rel="stylesheet")\b[^>]*>/g)) {
+    const srcset = tag.match(/srcset="([^"]+)"/)?.[1];
+    const paths = srcset ? srcset.split(',').map(item => item.trim().split(' ')[0])
+      : [tag.match(/(?:src|href)="([^"]+)"/)[1]];
+    const size = Math.max(...await Promise.all(paths.map(async path => (await stat(path)).size)));
+    if (tag.includes('class="product-icon')) {
+      assert.match(tag, /loading="lazy"/);
+      assert.ok(size <= 12 * 1024, paths.join(', '));
+    }
+    bytes += size;
+  }
+  // The picture fallback and its matching source are alternatives, not two requests.
+  bytes -= (await stat('resource/ridge-720.webp')).size;
+  assert.ok(bytes <= 128 * 1024, `Homepage: ${bytes} bytes`);
+});
+
 test('additional product pages have accessible names and do not expose private source', async () => {
   for (const [slug, name] of [
     ['one-tap-shutdown', 'One-tap Shutdown'], ['toybox-battle', 'Toybox Battle'],

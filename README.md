@@ -35,8 +35,9 @@ node --test "tests/site.test.mjs"
 
 ## 项目结构
 
-- `index.html`：英文语义化回退内容、翻译键、产品入口与 Signal Path SVG。
-- `styles.css`：品牌令牌、产品视觉、响应式布局、动效与无障碍样式。
+- `index.html`、`home.css`、`scripts/catalog.mjs`：首页、响应式布局和分类筛选。无脚本时直接展示所有产品。
+- 首页预算为 128 KiB（含大版山林插画和全部目录图标），每个图标不超过 12 KiB。更新 PNG 图标时同步生成同目录 128px 的 `catalog.webp`；截图和大图留在产品页。
+- `styles.css`：Studio 产品详情页的品牌令牌、响应式布局、动效与无障碍样式。
 - `scripts/i18n.mjs`：简体中文词典、手动切换、语言状态与安全的本地偏好存储。
 - `resource/`：原始 Google Play 开发者页面素材。
 - `resource/products/`：从对应产品发布版本提取的官网产品资源。

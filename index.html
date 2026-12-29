@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#2A1B17">
-  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#fff8ed">
+  <meta name="color-scheme" content="light">
   <meta name="description" content="MRongM Studio builds focused independent apps and tools for everyday life and work." data-i18n-content="meta.description">
   <meta property="og:type" content="website">
   <meta property="og:title" content="MRongM Studio — Independent apps and developer tools" data-i18n-content="meta.ogTitle">
@@ -12,8 +12,9 @@
   <meta property="og:image" content="resource/mrongm-header.png">
   <link rel="icon" href="resource/mrongm-developer-icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="resource/mrongm-developer-icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
   <script type="module" src="scripts/i18n.mjs"></script>
+  <script type="module" src="scripts/catalog.mjs"></script>
   <title data-i18n="meta.title">MRongM Studio — Independent apps and developer tools</title>
 </head>
 <body id="top">
@@ -46,141 +47,109 @@
       <div class="hero__inner">
         <div class="hero__copy">
           <p class="eyebrow hero__eyebrow" data-i18n="hero.eyebrow">Independent software studio</p>
-          <h1 id="hero-title"><span class="hero__title-lead" data-i18n="hero.titleLead">Useful software,</span><br><span class="hero__title-accent" data-i18n="hero.titleAccent">tuned with care.</span></h1>
-          <p class="hero__intro" data-i18n="hero.intro">MRongM Studio builds focused apps that stay lightweight, feel clear, and respect the people using them.</p>
+          <h1 id="hero-title"><span class="hero__title-lead" data-i18n="hero.titleLead">Small apps,</span><br><span class="hero__title-accent" data-i18n="hero.titleAccent">made with care.</span></h1>
+          <p class="hero__intro" data-i18n="hero.intro">We build developer tools, everyday utilities and games for the moments between.</p>
 
           <div class="hero__actions">
             <a class="button button--primary" href="#products">
               <span data-i18n="hero.explore">Explore products</span>
               <svg aria-hidden="true" viewBox="0 0 20 20" width="18" height="18">
-                <path d="M4 10h11M11 6l4 4-4 4" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
+                <path d="M10 3v14M4 11l6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6"/>
               </svg>
             </a>
-            <p class="studio-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hero.status">Building independently</span></p>
           </div>
         </div>
-
-        <div class="signal" aria-hidden="true">
-          <svg class="signal__art" viewBox="0 0 760 650" focusable="false">
-            <g class="signal__grid">
-              <path d="M80 52v546M200 52v546M320 52v546M440 52v546M560 52v546M680 52v546"/>
-              <path d="M22 112h656M22 232h656M22 352h656M22 472h656M22 592h656"/>
-            </g>
-            <path class="signal-path signal-path--base" d="M34 502C160 502 132 132 288 132s137 422 247 422 74-270 154-270"/>
-            <path class="signal-path signal-path--active" pathLength="1" d="M34 502C160 502 132 132 288 132"/>
-            <g class="signal__nodes">
-              <circle class="signal__node signal__node--start" cx="34" cy="502" r="13"/>
-              <circle cx="288" cy="132" r="11"/>
-              <circle cx="535" cy="554" r="11"/>
-              <circle class="signal__node signal__node--end" cx="689" cy="284" r="11"/>
-            </g>
-            <g class="signal__steps">
-              <g transform="translate(217 61)">
-                <rect width="142" height="142" rx="32"/>
-                <path d="M43 71h56M71 43v56"/>
-                <text x="71" y="168" text-anchor="middle" data-i18n="hero.build">BUILD</text>
-              </g>
-              <g transform="translate(464 483)">
-                <rect width="142" height="142" rx="32"/>
-                <path d="M43 71h56"/>
-                <circle cx="71" cy="71" r="12"/>
-                <text x="71" y="168" text-anchor="middle" data-i18n="hero.tune">TUNE</text>
-              </g>
-              <g transform="translate(618 213)">
-                <rect width="142" height="142" rx="32"/>
-                <path d="m40 72 20 20 43-48"/>
-                <text x="71" y="168" text-anchor="middle" data-i18n="hero.ship">SHIP</text>
-              </g>
-            </g>
-          </svg>
-        </div>
-
-        <p class="hero__index" aria-hidden="true">MR / 001</p>
+        <picture>
+          <source media="(min-width: 701px)" srcset="resource/ridge-720.webp 720w, resource/ridge-1440.webp 1440w" sizes="67vw">
+          <img class="ridge" src="resource/ridge-720.webp" alt="" width="720" height="400" fetchpriority="high">
+        </picture>
       </div>
     </section>
 
     <section class="products-section" id="products" aria-labelledby="products-title">
       <div class="section-inner">
         <div class="products-heading">
-          <div>
-            <p class="eyebrow" data-i18n="products.eyebrow">Our products</p>
-            <h2 id="products-title" data-i18n="products.title">Built for focused work.</h2>
+          <h2 id="products-title" data-i18n="products.title">Our products</h2>
+          <div class="filters" role="group" data-i18n-aria-label="filters.label" aria-label="Filter products" hidden>
+            <button data-filter="all" aria-pressed="true" data-i18n="filters.all">All</button>
+            <button data-filter="tools" aria-pressed="false" data-i18n="filters.tools">Utilities</button>
+            <button data-filter="dev" aria-pressed="false" data-i18n="filters.dev">Developer tools</button>
+            <button data-filter="games" aria-pressed="false" data-i18n="filters.games">Games</button>
           </div>
-          <p data-i18n="products.intro">Different tools, shaped by the same preference for clear workflows, local control, and software that stays out of the way.</p>
         </div>
 
         <div class="products-grid" aria-label="Products" data-i18n-aria-label="products.listLabel">
-          <article class="product-panel product-card" aria-labelledby="critter-merge-title">
+          <article class="product-panel product-card" data-category="games" aria-labelledby="critter-merge-title">
             <div class="product-panel__body">
-              <div class="product-identity"><img class="product-icon product-icon--critter" src="resource/products/critter-merge/icon.png" alt="" width="64" height="64"><span class="product-code" aria-hidden="true">MR / APP</span></div>
+              <div class="product-identity"><img class="product-icon product-icon--critter" srcset="resource/products/critter-merge/catalog.webp" src="resource/products/critter-merge/icon.png" loading="lazy" decoding="async" alt="" width="64" height="64"></div>
               <p class="product-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="critter.status">Animal merge game</span></p>
               <h3 id="critter-merge-title" data-i18n="critter.name">Critter Merge</h3>
               <p class="product-alias">MergeLong</p>
               <p class="product-tagline" data-i18n="critter.tagline">Little friends, bigger surprises.</p>
-              <div class="product-actions"><a class="product-link product-link--primary" href="apps/critter-merge/"><span data-i18n="critter.explore">Explore Critter Merge</span><span aria-hidden="true">→</span></a></div>
+              <div class="product-actions"><a class="product-link product-link--primary" href="apps/critter-merge/"><span data-i18n="critter.explore">Explore Critter Merge</span><span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
-          <article class="product-panel product-card" aria-labelledby="hobgoblin-title">
+          <article class="product-panel product-card" data-category="dev" aria-labelledby="hobgoblin-title">
             <div class="product-panel__body">
-              <div class="product-identity"><img class="product-icon" src="resource/products/hobgoblin/icon.svg" alt="" width="64" height="64"><span class="product-code" aria-hidden="true">MR / APP</span></div>
+              <div class="product-identity"><img class="product-icon" src="resource/products/hobgoblin/icon.svg" loading="lazy" decoding="async" alt="" width="64" height="64"></div>
               <p class="product-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="hobgoblin.status">Latest release · v2.2.0</span></p>
               <h3 id="hobgoblin-title">Hobgoblin</h3>
               <p class="product-tagline" data-i18n="hobgoblin.tagline">AI workspaces that keep Git context intact.</p>
-              <div class="product-actions"><a class="product-link product-link--primary" href="apps/hobgoblin/"><span data-i18n="hobgoblin.explore">Explore Hobgoblin</span><span aria-hidden="true">→</span></a></div>
+              <div class="product-actions"><a class="product-link product-link--primary" href="apps/hobgoblin/"><span data-i18n="hobgoblin.explore">Explore Hobgoblin</span><span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
-          <article class="product-panel product-card" aria-labelledby="audioloop-title">
+          <article class="product-panel product-card" data-category="tools" aria-labelledby="audioloop-title">
             <div class="product-panel__body">
-              <div class="product-identity"><img class="product-icon" src="resource/products/audioloop/icon.png" alt="" width="64" height="64"><span class="product-code" aria-hidden="true">MR / APP</span></div>
+              <div class="product-identity"><img class="product-icon" srcset="resource/products/audioloop/catalog.webp" src="resource/products/audioloop/icon.png" loading="lazy" decoding="async" alt="" width="64" height="64"></div>
               <p class="product-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="audioloop.status">Available on Google Play</span></p>
               <h3 id="audioloop-title">AudioLoop</h3>
               <p class="product-tagline" data-i18n="audioloop.tagline">Capture, convert, and keep audio organized.</p>
-              <div class="product-actions"><a class="product-link product-link--primary" href="apps/audioloop/"><span data-i18n="audioloop.explore">Explore AudioLoop</span><span aria-hidden="true">→</span></a></div>
+              <div class="product-actions"><a class="product-link product-link--primary" href="apps/audioloop/"><span data-i18n="audioloop.explore">Explore AudioLoop</span><span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
-          <article class="product-panel product-card" aria-labelledby="flowlane-title">
+          <article class="product-panel product-card" data-category="dev" aria-labelledby="flowlane-title">
             <div class="product-panel__body">
-              <div class="product-identity"><img class="product-icon" src="apps/flowlane/assets/flowlane.png" alt="" width="64" height="64"><span class="product-code" aria-hidden="true">MR / APP</span></div>
+              <div class="product-identity"><img class="product-icon" srcset="apps/flowlane/assets/catalog.webp" src="apps/flowlane/assets/flowlane.png" loading="lazy" decoding="async" alt="" width="64" height="64"></div>
               <p class="product-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="flowlane.status">Native macOS utility</span></p>
               <h3 id="flowlane-title">FlowLane</h3>
               <p class="product-tagline" data-i18n="flowlane.tagline">Choose a connection for each app.</p>
-              <div class="product-actions"><a class="product-link product-link--primary" href="apps/flowlane/"><span data-i18n="flowlane.action">Explore FlowLane</span><span aria-hidden="true">→</span></a></div>
+              <div class="product-actions"><a class="product-link product-link--primary" href="apps/flowlane/"><span data-i18n="flowlane.action">Explore FlowLane</span><span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
-          <article class="product-panel product-card" aria-labelledby="one-tap-shutdown-title">
+          <article class="product-panel product-card" data-category="tools" aria-labelledby="one-tap-shutdown-title">
             <div class="product-panel__body">
-              <div class="product-identity"><img class="product-icon" src="resource/products/one-tap-shutdown/icon.svg" alt="" width="64" height="64"><span class="product-code" aria-hidden="true">MR / APP</span></div>
+              <div class="product-identity"><img class="product-icon" src="resource/products/one-tap-shutdown/icon.svg" loading="lazy" decoding="async" alt="" width="64" height="64"></div>
               <p class="product-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="shutdown.status">Android power utility</span></p>
               <h3 id="one-tap-shutdown-title">One-tap Shutdown</h3>
               <p class="product-tagline" data-i18n="shutdown.tagline">A simpler path to your power controls.</p>
-              <div class="product-actions"><a class="product-link product-link--primary" href="apps/one-tap-shutdown/"><span data-i18n="shutdown.explore">Explore One-tap Shutdown</span><span aria-hidden="true">→</span></a></div>
+              <div class="product-actions"><a class="product-link product-link--primary" href="apps/one-tap-shutdown/"><span data-i18n="shutdown.explore">Explore One-tap Shutdown</span><span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
-          <article class="product-panel product-card" aria-labelledby="toybox-battle-title">
+          <article class="product-panel product-card" data-category="games" aria-labelledby="toybox-battle-title">
             <div class="product-panel__body">
-              <div class="product-identity"><img class="product-icon" src="resource/products/toybox-battle/icon.png" alt="" width="64" height="64"><span class="product-code" aria-hidden="true">MR / APP</span></div>
+              <div class="product-identity"><img class="product-icon" srcset="resource/products/toybox-battle/catalog.webp" src="resource/products/toybox-battle/icon.png" loading="lazy" decoding="async" alt="" width="64" height="64"></div>
               <p class="product-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="toybox.status">Toy-themed action game</span></p>
               <h3 id="toybox-battle-title">Toybox Battle</h3>
               <p class="product-tagline" data-i18n="toybox.tagline">A playful world of wind-up toys.</p>
-              <div class="product-actions"><a class="product-link product-link--primary" href="apps/toybox-battle/"><span data-i18n="toybox.explore">Explore Toybox Battle</span><span aria-hidden="true">→</span></a></div>
+              <div class="product-actions"><a class="product-link product-link--primary" href="apps/toybox-battle/"><span data-i18n="toybox.explore">Explore Toybox Battle</span><span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
-          <article class="product-panel product-card" aria-labelledby="cycleledger-title">
+          <article class="product-panel product-card" data-category="tools" aria-labelledby="cycleledger-title">
             <div class="product-panel__body">
-              <div class="product-identity"><img class="product-icon" src="resource/products/cycleledger/icon.png" alt="" width="64" height="64"><span class="product-code" aria-hidden="true">MR / APP</span></div>
+              <div class="product-identity"><img class="product-icon" srcset="resource/products/cycleledger/catalog.webp" src="resource/products/cycleledger/icon.png" loading="lazy" decoding="async" alt="" width="64" height="64"></div>
               <p class="product-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="cycle.status">Personal finance</span></p>
               <h3 id="cycleledger-title">CycleLedger</h3>
               <p class="product-tagline" data-i18n="cycle.tagline">Your records, on your own cycle.</p>
-              <div class="product-actions"><a class="product-link product-link--primary" href="apps/cycleledger/"><span data-i18n="cycle.explore">Explore CycleLedger</span><span aria-hidden="true">→</span></a></div>
+              <div class="product-actions"><a class="product-link product-link--primary" href="apps/cycleledger/"><span data-i18n="cycle.explore">Explore CycleLedger</span><span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
-          <article class="product-panel product-card" aria-labelledby="timekeeper-title">
+          <article class="product-panel product-card" data-category="tools" aria-labelledby="timekeeper-title">
             <div class="product-panel__body">
-              <div class="product-identity"><img class="product-icon" src="resource/products/timekeeper/icon.svg" alt="" width="64" height="64"><span class="product-code" aria-hidden="true">MR / APP</span></div>
+              <div class="product-identity"><img class="product-icon" src="resource/products/timekeeper/icon.svg" loading="lazy" decoding="async" alt="" width="64" height="64"></div>
               <p class="product-status"><span class="status-dot" aria-hidden="true"></span><span data-i18n="timekeeper.status">Android time companion</span></p>
               <h3 id="timekeeper-title">Timekeeper</h3>
               <p class="product-tagline" data-i18n="timekeeper.tagline">Hear the hour, your way.</p>
-              <div class="product-actions"><a class="product-link product-link--primary" href="apps/timekeeper/"><span data-i18n="timekeeper.explore">Explore Timekeeper</span><span aria-hidden="true">→</span></a></div>
+              <div class="product-actions"><a class="product-link product-link--primary" href="apps/timekeeper/"><span data-i18n="timekeeper.explore">Explore Timekeeper</span><span aria-hidden="true">↗</span></a></div>
             </div>
           </article>
         </div>
@@ -191,7 +160,7 @@
       <div class="section-inner">
         <div class="section-heading">
           <p class="eyebrow eyebrow--dark" data-i18n="principles.eyebrow">How we build</p>
-          <h2 id="principles-title" data-i18n="principles.title">Less software between you and the thing you came to do.</h2>
+          <h2 id="principles-title" data-i18n="principles.title">What matters to us.</h2>
         </div>
 
         <ol class="principles-list">
