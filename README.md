@@ -4,6 +4,11 @@ MRongM 独立软件工作室的英文 / 简体中文官方网站。项目使用�
 
 ## 产品
 
+- **Bedtime Story Machine / 睡前故事机**：生成、编辑和朗读中英文故事。
+- **Offline Voice Notes / 离线语音笔记**：在设备上转写、搜索和导出录音笔记。
+- **Steady First / 先稳一步**：面向成年照护者的离线家庭沟通指南。
+- **TaskChime / 念事**：定时离线朗读单次或重复提醒。
+
 - **Hobgoblin v2.2.0**：面向 AI CLI 与 Git worktree 工作流的开发工作区，覆盖 macOS、Windows、Web/server mode 与 Android。
 - **AudioLoop**：面向录音、PCM/WAV 转换、项目管理、导出和播放的 Android 工具，已在 Google Play 发布。
 - **FlowLane**：为所选 macOS 应用分配已有 SOCKS5 / HTTP CONNECT 代理的工具。独立介绍页位于 `apps/flowlane/`，支持 11 种语言，说明直连、DNS、UDP 与 TUN 的验证边界，并链接现有公开发布版本。
@@ -23,7 +28,7 @@ python3 -m http.server 8000
 
 ## 语言切换
 
-Studio 首页及其七个产品页的 `EN / 中文` 控件用于手动切换语言。新访客默认看到英文；明确选择后，网站仅通过 `localStorage` 的 `mrongm.studio.language` 保存这一个功能性偏好。FlowLane 的独立页面保留原有 11 语言切换和独立偏好。网站不会根据浏览器语言自动切换，也不会发送该偏好或其他数据。
+Studio 首页及其 11 个产品页的 `EN / 中文` 控件用于手动切换语言。新访客默认看到英文；明确选择后，网站仅通过 `localStorage` 的 `mrongm.studio.language` 保存这一个功能性偏好。FlowLane 的独立页面保留原有 11 语言切换和独立偏好。网站不会根据浏览器语言自动切换，也不会发送该偏好或其他数据。
 
 JavaScript 不可用时，页面保留完整的英文内容，并隐藏无法工作的语言控件。
 
@@ -47,6 +52,8 @@ node --test "tests/site.test.mjs"
 - `docs/superpowers/`：设计说明与实施计划。
 
 ## 产品资源来源
+
+- `bedtime-story-machine` 和 `parentguide`：从应用启动图标的矢量路径和背景色转成 SVG。`taskchime` 和 `offline-voice-notes`：从项目的商店图标生成 WebP。以上四个同名目录位于 `resource/products/`，详情页位于 `apps/`。
 
 - `resource/products/hobgoblin/icon.svg`：Hobgoblin `v2.2.0` 的 `assets/hobgoblin-icon.svg`。
 - `resource/products/audioloop/icon.png`：AudioLoop `v2.0.6` 的 Google Play 应用图标。

@@ -26,6 +26,13 @@ const requiredProductResources = [
 ];
 
 const languageModulePath = '../scripts/i18n.mjs';
+const androidApps = {
+  'bedtime-story-machine': 'bedtimestory',
+  'offline-voice-notes': 'offlinevoicenotes',
+  parentguide: 'parentguide',
+  taskchime: 'taskchime',
+};
+const studioApps = ['hobgoblin', 'audioloop', 'one-tap-shutdown', 'toybox-battle', 'cycleledger', 'timekeeper', 'critter-merge', ...Object.keys(androidApps)];
 
 const canAccess = async (path) => {
   try {
@@ -74,7 +81,7 @@ test('homepage presents the released product portfolio', async () => {
   assert.match(html, /Hobgoblin/);
   assert.match(html, /AudioLoop/);
   assert.match(html, /FlowLane/);
-  for (const app of ['hobgoblin', 'audioloop', 'flowlane', 'one-tap-shutdown', 'toybox-battle', 'cycleledger', 'timekeeper', 'critter-merge']) {
+  for (const app of [...studioApps, 'flowlane']) {
     assert.match(html, new RegExp(`href=["']apps/${app}/["']`));
   }
   assert.match(
@@ -148,8 +155,18 @@ test('homepage makes Critter Merge easy to find in English and Chinese', async (
   assert.equal(zhCN['critter.name'], '萌兽合合乐');
 });
 
+test('new Android pages link to their own Play listing and privacy policy', async () => {
+  for (const [slug, id] of Object.entries(androidApps)) {
+    const page = await readFile(`apps/${slug}/index.html`, 'utf8');
+    const privacy = id === 'bedtimestory' ? 'https://bedtime-api.328064.xyz/privacy' : `https://privacy-policy.328064.xyz/${slug}/`;
+    assert.ok(page.includes(`href="https://play.google.com/store/apps/details?id=com.mrongm.${id}"`));
+    assert.ok(page.includes(`href="${privacy}"`));
+    assert.ok(page.includes(`data-i18n="${id}.name"`));
+  }
+});
+
 test('all product pages reference existing local files and anchors', async () => {
-  const pages = ['index.html', ...['hobgoblin', 'audioloop', 'flowlane', 'one-tap-shutdown', 'toybox-battle', 'cycleledger', 'timekeeper', 'critter-merge'].map((slug) => `apps/${slug}/index.html`)];
+  const pages = ['index.html', ...[...studioApps, 'flowlane'].map((slug) => `apps/${slug}/index.html`)];
   for (const file of pages) {
     const html = await readFile(file, 'utf8');
     const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map((match) => match[1]);
@@ -229,7 +246,7 @@ test('homepage exposes a manual language selector', async () => {
 });
 
 test('language module covers the page and fails safely', async () => {
-  const html = (await Promise.all(['index.html', ...['hobgoblin', 'audioloop', 'one-tap-shutdown', 'toybox-battle', 'cycleledger', 'timekeeper', 'critter-merge'].map((slug) => `apps/${slug}/index.html`)].map((path) => readFile(path, 'utf8')))).join('\n');
+  const html = (await Promise.all(['index.html', ...studioApps.map((slug) => `apps/${slug}/index.html`)].map((path) => readFile(path, 'utf8')))).join('\n');
   const {
     DEFAULT_LANGUAGE,
     STORAGE_KEY,
